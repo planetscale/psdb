@@ -8,9 +8,9 @@ import (
 	binary "encoding/binary"
 	fmt "fmt"
 	v1 "github.com/planetscale/psdb/types/psdb/data/v1"
-	v22 "github.com/planetscale/vitess-types/gen/vitess/query/v22"
-	v222 "github.com/planetscale/vitess-types/gen/vitess/vtgate/v22"
-	v221 "github.com/planetscale/vitess-types/gen/vitess/vtrpc/v22"
+	v23 "github.com/planetscale/vitess-types/gen/vitess/query/v23"
+	v232 "github.com/planetscale/vitess-types/gen/vitess/vtgate/v23"
+	v231 "github.com/planetscale/vitess-types/gen/vitess/vtrpc/v23"
 	protohelpers "github.com/planetscale/vtprotobuf/protohelpers"
 	proto "google.golang.org/protobuf/proto"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -1440,10 +1440,10 @@ func (m *ExecuteRequest) UnmarshalVT(dAtA []byte) error {
 				return io.ErrUnexpectedEOF
 			}
 			if m.BindVariables == nil {
-				m.BindVariables = make(map[string]*v22.BindVariable)
+				m.BindVariables = make(map[string]*v23.BindVariable)
 			}
 			var mapkey string
-			var mapvalue *v22.BindVariable
+			var mapvalue *v23.BindVariable
 			for iNdEx < postIndex {
 				entryPreIndex := iNdEx
 				var wire uint64
@@ -1517,7 +1517,7 @@ func (m *ExecuteRequest) UnmarshalVT(dAtA []byte) error {
 					if postmsgIndex > l {
 						return io.ErrUnexpectedEOF
 					}
-					mapvalue = &v22.BindVariable{}
+					mapvalue = &v23.BindVariable{}
 					if unmarshal, ok := interface{}(mapvalue).(interface {
 						UnmarshalVT([]byte) error
 					}); ok {
@@ -1684,7 +1684,7 @@ func (m *ExecuteResponse) UnmarshalVT(dAtA []byte) error {
 				return io.ErrUnexpectedEOF
 			}
 			if m.Result == nil {
-				m.Result = &v22.QueryResult{}
+				m.Result = &v23.QueryResult{}
 			}
 			if unmarshal, ok := interface{}(m.Result).(interface {
 				UnmarshalVT([]byte) error
@@ -1728,7 +1728,7 @@ func (m *ExecuteResponse) UnmarshalVT(dAtA []byte) error {
 				return io.ErrUnexpectedEOF
 			}
 			if m.Error == nil {
-				m.Error = &v221.RPCError{}
+				m.Error = &v231.RPCError{}
 			}
 			if unmarshal, ok := interface{}(m.Error).(interface {
 				UnmarshalVT([]byte) error
@@ -1902,10 +1902,10 @@ func (m *PrepareRequest) UnmarshalVT(dAtA []byte) error {
 				return io.ErrUnexpectedEOF
 			}
 			if m.BindVariables == nil {
-				m.BindVariables = make(map[string]*v22.BindVariable)
+				m.BindVariables = make(map[string]*v23.BindVariable)
 			}
 			var mapkey string
-			var mapvalue *v22.BindVariable
+			var mapvalue *v23.BindVariable
 			for iNdEx < postIndex {
 				entryPreIndex := iNdEx
 				var wire uint64
@@ -1979,7 +1979,7 @@ func (m *PrepareRequest) UnmarshalVT(dAtA []byte) error {
 					if postmsgIndex > l {
 						return io.ErrUnexpectedEOF
 					}
-					mapvalue = &v22.BindVariable{}
+					mapvalue = &v23.BindVariable{}
 					if unmarshal, ok := interface{}(mapvalue).(interface {
 						UnmarshalVT([]byte) error
 					}); ok {
@@ -2125,7 +2125,7 @@ func (m *PrepareResponse) UnmarshalVT(dAtA []byte) error {
 			if postIndex > l {
 				return io.ErrUnexpectedEOF
 			}
-			m.Fields = append(m.Fields, &v22.Field{})
+			m.Fields = append(m.Fields, &v23.Field{})
 			if unmarshal, ok := interface{}(m.Fields[len(m.Fields)-1]).(interface {
 				UnmarshalVT([]byte) error
 			}); ok {
@@ -2168,7 +2168,7 @@ func (m *PrepareResponse) UnmarshalVT(dAtA []byte) error {
 				return io.ErrUnexpectedEOF
 			}
 			if m.Error == nil {
-				m.Error = &v221.RPCError{}
+				m.Error = &v231.RPCError{}
 			}
 			if unmarshal, ok := interface{}(m.Error).(interface {
 				UnmarshalVT([]byte) error
@@ -2405,7 +2405,7 @@ func (m *CloseSessionResponse) UnmarshalVT(dAtA []byte) error {
 				return io.ErrUnexpectedEOF
 			}
 			if m.Error == nil {
-				m.Error = &v221.RPCError{}
+				m.Error = &v231.RPCError{}
 			}
 			if unmarshal, ok := interface{}(m.Error).(interface {
 				UnmarshalVT([]byte) error
@@ -2534,7 +2534,7 @@ func (m *Session) UnmarshalVT(dAtA []byte) error {
 				return io.ErrUnexpectedEOF
 			}
 			if m.VitessSession == nil {
-				m.VitessSession = &v222.Session{}
+				m.VitessSession = &v232.Session{}
 			}
 			if unmarshal, ok := interface{}(m.VitessSession).(interface {
 				UnmarshalVT([]byte) error
