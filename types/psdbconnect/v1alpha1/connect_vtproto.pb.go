@@ -6,8 +6,8 @@ package psdbconnectv1alpha1
 
 import (
 	fmt "fmt"
-	v22 "github.com/planetscale/vitess-types/gen/vitess/query/v22"
-	v221 "github.com/planetscale/vitess-types/gen/vitess/vtrpc/v22"
+	v23 "github.com/planetscale/vitess-types/gen/vitess/query/v23"
+	v231 "github.com/planetscale/vitess-types/gen/vitess/vtrpc/v23"
 	protohelpers "github.com/planetscale/vtprotobuf/protohelpers"
 	proto "google.golang.org/protobuf/proto"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -938,7 +938,7 @@ func (m *DeletedRow) UnmarshalVT(dAtA []byte) error {
 				return io.ErrUnexpectedEOF
 			}
 			if m.Result == nil {
-				m.Result = &v22.QueryResult{}
+				m.Result = &v23.QueryResult{}
 			}
 			if unmarshal, ok := interface{}(m.Result).(interface {
 				UnmarshalVT([]byte) error
@@ -1033,7 +1033,7 @@ func (m *UpdatedRow) UnmarshalVT(dAtA []byte) error {
 				return io.ErrUnexpectedEOF
 			}
 			if m.Before == nil {
-				m.Before = &v22.QueryResult{}
+				m.Before = &v23.QueryResult{}
 			}
 			if unmarshal, ok := interface{}(m.Before).(interface {
 				UnmarshalVT([]byte) error
@@ -1077,7 +1077,7 @@ func (m *UpdatedRow) UnmarshalVT(dAtA []byte) error {
 				return io.ErrUnexpectedEOF
 			}
 			if m.After == nil {
-				m.After = &v22.QueryResult{}
+				m.After = &v23.QueryResult{}
 			}
 			if unmarshal, ok := interface{}(m.After).(interface {
 				UnmarshalVT([]byte) error
@@ -1171,7 +1171,7 @@ func (m *SyncResponse) UnmarshalVT(dAtA []byte) error {
 			if postIndex > l {
 				return io.ErrUnexpectedEOF
 			}
-			m.Result = append(m.Result, &v22.QueryResult{})
+			m.Result = append(m.Result, &v23.QueryResult{})
 			if unmarshal, ok := interface{}(m.Result[len(m.Result)-1]).(interface {
 				UnmarshalVT([]byte) error
 			}); ok {
@@ -1250,7 +1250,7 @@ func (m *SyncResponse) UnmarshalVT(dAtA []byte) error {
 				return io.ErrUnexpectedEOF
 			}
 			if m.Error == nil {
-				m.Error = &v221.RPCError{}
+				m.Error = &v231.RPCError{}
 			}
 			if unmarshal, ok := interface{}(m.Error).(interface {
 				UnmarshalVT([]byte) error
@@ -1509,7 +1509,7 @@ func (m *TableCursor) UnmarshalVT(dAtA []byte) error {
 				return io.ErrUnexpectedEOF
 			}
 			if m.LastKnownPk == nil {
-				m.LastKnownPk = &v22.QueryResult{}
+				m.LastKnownPk = &v23.QueryResult{}
 			}
 			if unmarshal, ok := interface{}(m.LastKnownPk).(interface {
 				UnmarshalVT([]byte) error
